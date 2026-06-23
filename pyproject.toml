@@ -1,0 +1,30 @@
+[project]
+name = "slorouter"
+version = "0.1.0"
+description = "Cost/latency-aware agent router with an explicit Pareto frontier and outcome-margin view"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "plotly>=5.18",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+slorouter = "slorouter.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["slorouter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
